@@ -288,28 +288,7 @@ public class BookPickupPage extends BasePage {
             int year     = Integer.parseInt(cbYear.getValue());
             LocalDate selectedDate = LocalDate.of(year, monthIdx, day); // May throw DateTimeException for invalid calendar days
 
-            // Validate that selected pickup date is not located in historical past time
-            if (selectedDate.isBefore(LocalDate.now())) {
-                throw new AppException("Pickup date cannot be in the past. Please select a future date.");
-            }
-
-            // Time slot validity validation check preventing booking expired timeslots on the current day
-            if (selectedDate.isEqual(LocalDate.now()) && cbTimeSlot.getValue() != null) {
-                int currentHour = java.time.LocalTime.now().getHour();
-                String slot = cbTimeSlot.getValue();
-                if (slot.contains("Morning") && currentHour >= 10) {
-                    throw new AppException("Morning slot has already passed for today. Please choose another slot or date.");
-                } else if (slot.contains("Afternoon") && currentHour >= 15) {
-                    throw new AppException("Afternoon slot has already passed for today. Please choose another slot or date.");
-                } else if (slot.contains("Evening") && currentHour >= 19) {
-                    throw new AppException("Evening slot has already passed for today. Please choose tomorrow or later.");
-                }
-            }
-
-            // Ensure mandatory selection criteria are satisfied for operational controls
-            if (cbTimeSlot.getValue() == null) {
-                throw new AppException("Please select a time slot.");
-            }
+            PickupTimeValidator.validate(selectedDate, cbTimeSlot.getValue(), java.time.LocalDateTime.now());
             if (cbLocation.getValue() == null) {
                 throw new AppException("Please select a collection point.");
             }

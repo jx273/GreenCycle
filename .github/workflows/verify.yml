@@ -1,0 +1,25 @@
+name: GreenCycle verification
+on:
+  push:
+    branches: [maintenance/regression-ci]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'jx273/GreenCycle' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '8'
+          java-package: jdk+fx
+      - name: Compile application and run booking regression tests
+        run: bash verify.sh
