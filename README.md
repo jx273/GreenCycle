@@ -59,3 +59,10 @@ Verify the active Java version:
 ```text
 java -version
 javac -version
+
+## Booking regression checks
+
+With a JavaFX-enabled JDK 8 (e.g. Zulu 8 FX) on PATH, run `bash verify.sh`.
+The script compiles the application and tests in a temporary directory, then
+checks pickup date and slot cutoffs without launching JavaFX or accessing
+stored bookings. A compile error or unexpected result exits nonzero.
